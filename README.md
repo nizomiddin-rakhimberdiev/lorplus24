@@ -4,6 +4,8 @@
 
 > **Демо-режим** (`NEXT_PUBLIC_DEMO=true`, по умолчанию): сайт закрыт от индексации, сверху баннер «Концепт редизайна · не официальный сайт», непроверенные факты помечены **[УТОЧНИТЬ]**, аналитика выключена.
 
+**Демо:** https://lorplus24.vercel.app (Vercel, проект `lorplus24`; заявки идут в тестовый Telegram-бот).
+
 Документы для клиники: [docs/AUDIT.md](docs/AUDIT.md) (что было → что стало), [docs/TO-CONFIRM.md](docs/TO-CONFIRM.md) (что уточнить), [docs/REDIRECTS.md](docs/REDIRECTS.md), [docs/LIGHTHOUSE.md](docs/LIGHTHOUSE.md), [docs/screenshots/](docs/screenshots/).
 
 ## Стек

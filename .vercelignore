@@ -1,0 +1,12 @@
+# never upload local secrets
+.env*
+!.env.example
+# not needed for the build
+docs/screenshots
+test-results
+playwright-report
+blob-report
+tests
+*.tsbuildinfo
+.next
+node_modules
