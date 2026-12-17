@@ -15,8 +15,8 @@ export async function Header({ locale }: { locale: Locale }) {
     { href: href(locale, "/kliniki"), label: t("clinics") },
     { href: href(locale, "/ceny"), label: t("prices") },
     { href: href(locale, "/stati"), label: t("articles") },
-    { href: href(locale, "/kontakty"), label: t("contacts") },
   ];
+  const menuNav = [...nav, { href: href(locale, "/kontakty"), label: t("contacts") }];
   const phones = branches.map((b) => ({
     label: b.short[locale],
     e164: b.phone.e164,
@@ -27,6 +27,7 @@ export async function Header({ locale }: { locale: Locale }) {
     <HeaderShell
       logo={<Logo homeHref={href(locale, "/")} label={`LOR PLUS — ${tc("home")}`} />}
       nav={nav}
+      menuNav={menuNav}
       phones={phones}
     />
   );

@@ -359,9 +359,9 @@ export function LeadForm({
           />
           <span>
             {t.rich("consent", {
-              link: () => (
+              link: (chunks) => (
                 <a href={href(locale, "/privacy")} target="_blank" className="link">
-                  {t("consentLink")}
+                  {chunks}
                 </a>
               ),
             })}

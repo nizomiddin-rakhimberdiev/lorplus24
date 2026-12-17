@@ -5,5 +5,5 @@ export default createMiddleware(routing);
 
 export const config = {
   // Skip API, Next internals, metadata files and anything with a file extension
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|.*opengraph-image|.*\\..*).*)"],
 };

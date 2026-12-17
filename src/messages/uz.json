@@ -78,8 +78,7 @@
     "forChild": "Bola uchun yozilish",
     "comment": "Izoh",
     "commentPh": "Masalan: kechqurundan beri quloq ogʻriyapti",
-    "consent": "{link}ga muvofiq shaxsiy maʼlumotlarimni qayta ishlashga roziman",
-    "consentLink": "Maxfiylik siyosati",
+    "consent": "<link>Maxfiylik siyosati</link>ga muvofiq shaxsiy maʼlumotlarimni qayta ishlashga roziman",
     "required": "majburiy maydon",
     "submit": "Yozilish",
     "sending": "Yuborilmoqda…",
@@ -125,5 +124,31 @@
     "title": "Sahifa topilmadi",
     "text": "Ehtimol, manzil oʻzgargan. Agar LOR shifokori hozir kerak boʻlsa — qoʻngʻiroq qiling, biz kecha-kunduz ishlaymiz.",
     "home": "Bosh sahifaga"
+  },
+  "service": {
+    "when": "Qachon kerak",
+    "how": "Qanday oʻtadi",
+    "prep": "Tayyorgarlik",
+    "duration": "Davomiyligi",
+    "after": "Muolajadan keyin",
+    "kids": "Bolalar uchun",
+    "price": "Narx",
+    "doctors": "Klinika shifokorlari",
+    "faq": "Koʻp beriladigan savollar",
+    "formTitle": "Yozilish: {title}",
+    "formText": "Telefon raqamingizni qoldiring — registratura qoʻngʻiroq qilib, eng yaqin klinikada qulay vaqtni tanlab beradi.",
+    "related": "Oʻxshash xizmatlar",
+    "inCatalog": "Xizmatlar",
+    "pricesLink": "Barcha narxlar"
+  },
+  "article": {
+    "related": "Nima yordam beradi",
+    "by": "LOR PLUS tahririyati",
+    "back": "Barcha maqolalar"
+  },
+  "contacts": {
+    "instagram": "Instagram",
+    "telegram": "Telegram-bot",
+    "bot": "Bot orqali yozilish"
   }
 }

@@ -16,10 +16,14 @@ export type PhoneItem = { label: string; e164: string; display: string; branch: 
 export function HeaderShell({
   logo,
   nav,
+  menuNav,
   phones,
 }: {
   logo: ReactNode;
+  /** desktop nav (6 items) */
   nav: NavItem[];
+  /** full-screen mobile menu (all items) */
+  menuNav: NavItem[];
   phones: PhoneItem[];
 }) {
   const t = useTranslations("common");
@@ -60,13 +64,13 @@ export function HeaderShell({
       >
         {logo}
         <nav aria-label={t("menu")} className="ml-4 hidden flex-1 xl:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
                   aria-current={pathname === n.href ? "page" : undefined}
-                  className="inline-flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium text-ink hover:bg-brand-50 hover:text-brand-700 aria-[current=page]:text-brand-600"
+                  className="inline-flex min-h-11 items-center rounded-lg px-2.5 text-[0.9375rem] font-medium whitespace-nowrap text-ink hover:bg-brand-50 hover:text-brand-700 aria-[current=page]:text-brand-600"
                 >
                   {n.label}
                 </Link>
@@ -74,13 +78,13 @@ export function HeaderShell({
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           {main ? (
             <a
               href={`tel:${main.e164}`}
               data-event="call_click"
               data-branch={main.branch}
-              className="hidden min-h-11 flex-col justify-center rounded-lg px-2 leading-tight hover:bg-brand-50 lg:flex"
+              className="hidden min-h-11 flex-col justify-center rounded-lg px-2 leading-tight whitespace-nowrap hover:bg-brand-50 lg:flex"
             >
               <span className="flex items-center gap-1.5 font-semibold tabular-nums">
                 <Phone aria-hidden className="size-4 text-brand-600" />
@@ -91,10 +95,12 @@ export function HeaderShell({
               </span>
             </a>
           ) : null}
-          <LanguageSwitcher className="hidden sm:flex" />
-          <BookButton size="sm" className="hidden md:inline-flex" testId="header-book">
-            {t("book")}
-          </BookButton>
+          <LanguageSwitcher className="hidden min-[360px]:flex" />
+          <span className="hidden md:block">
+            <BookButton size="sm" testId="header-book">
+              {t("book")}
+            </BookButton>
+          </span>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-xl border border-line xl:hidden"
@@ -132,7 +138,7 @@ export function HeaderShell({
         <div className="container-x flex-1 overflow-y-auto py-4 pb-safe">
           <nav aria-label={t("menu")}>
             <ul className="divide-y divide-line">
-              {nav.map((n) => (
+              {menuNav.map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}

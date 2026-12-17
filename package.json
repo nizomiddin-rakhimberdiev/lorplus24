@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:e2e": "next build && playwright test --project=desktop --project=mobile",
     "test:responsive": "playwright test --project=responsive",
-    "check": "npm run lint && npm run typecheck && npm run test && next build"
+    "check": "npm run lint && npm run typecheck && npm run test && next build",
+    "seo:check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",
