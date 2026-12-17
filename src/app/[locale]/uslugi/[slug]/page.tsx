@@ -2,6 +2,7 @@ import { Baby, CalendarClock, CheckCircle2, ClipboardList, Info, Wallet } from "
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { isDemo } from "@/config/clinic";
 import { getContent, getService, servicePages } from "@/content";
 import { serviceSlugs, type ServicePageId } from "@/content/slugs";
 import { locales, type Locale } from "@/i18n/locales";
@@ -57,7 +58,7 @@ export default async function ServicePage({ params }: PageProps<"/[locale]/uslug
   const tn = await getTranslations({ locale, namespace: "nav" });
   const { doctors, services } = getContent(locale);
   const url = serviceHref(locale, id);
-  const related = (s.related ?? []).map((r) => services.find((x) => x.id === r)).filter((x) => x && x.page === "service");
+  const related = (s.related ?? []).map((r) => services.find((x) => x.id === r)).filter((x) => x && x.page === "service" && (isDemo || x.status === "published"));
   const isDraft = s.status === "to-confirm";
 
   return (

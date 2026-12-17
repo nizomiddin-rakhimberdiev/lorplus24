@@ -8,7 +8,8 @@ import { isDemo } from "@/config/clinic";
  */
 export async function ToConfirm({ note }: { note?: string }) {
   const t = await getTranslations("common");
-  if (!isDemo) return <span className="text-ink-muted">{t("tbcProd")}</span>;
+  // inherits the surrounding colour so it stays readable on light and dark (footer) backgrounds
+  if (!isDemo) return <span className="italic">{t("tbcProd")}</span>;
   return (
     <mark
       title={note ? `${t("tbcHint")}: ${note}` : t("tbcHint")}

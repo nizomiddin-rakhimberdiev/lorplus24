@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Onest } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -15,11 +15,21 @@ import { Header } from "@/components/layout/Header";
 import { StickyMobileBar } from "@/components/layout/StickyMobileBar";
 import "../globals.css";
 
-const onest = Onest({
-  subsets: ["cyrillic", "latin", "latin-ext"],
-  weight: ["400", "600"],
-  display: "swap",
+/**
+ * Onest (OFL), self-hosted and subset to what ru/uz pages use: Basic Latin + Latin-1, Russian
+ * Cyrillic, Uzbek ʻ/ʼ (U+02BB/02BC) and general punctuation — 2 × ~17 KB instead of ~80 KB from
+ * Google's cyrillic+latin subsets. Re-subset with fontTools if new characters appear (see README).
+ * display: optional → text paints once, no late swap (better LCP on slow mobile networks).
+ */
+const onest = localFont({
+  src: [
+    { path: "../../assets/fonts/onest-400.woff2", weight: "400", style: "normal" },
+    { path: "../../assets/fonts/onest-600.woff2", weight: "600", style: "normal" },
+  ],
+  display: "optional",
   variable: "--font-onest",
+  adjustFontFallback: "Arial",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
 export function generateStaticParams() {

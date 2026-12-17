@@ -9,7 +9,7 @@ type Entry = { key: RouteKey; params?: (l: (typeof locales)[number]) => { slug?:
 
 /** Published pages only: draft services ([TBC] content) are not listed. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const published = servicePages(defaultLocale).map((s) => s.id as ServicePageId);
+  const published = servicePages(defaultLocale, { includeDrafts: false }).map((s) => s.id as ServicePageId);
   const entries: Entry[] = [
     { key: "/", priority: 1 },
     { key: "/uslugi", priority: 0.9 },

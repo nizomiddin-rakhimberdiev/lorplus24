@@ -1,3 +1,4 @@
+import { isDemo } from "@/config/clinic";
 import type { Locale } from "@/i18n/locales";
 import { articles as articlesRu } from "./articles.ru";
 import { articles as articlesUz } from "./articles.uz";
@@ -29,9 +30,14 @@ export function getService(locale: Locale, id: ServicePageId): Service {
   return s;
 }
 
-/** Services with their own page */
-export function servicePages(locale: Locale) {
-  return content[locale].services.filter((s) => s.page === "service") as Array<Service & { id: ServicePageId }>;
+/**
+ * Services with their own page. Drafts (status "to-confirm") are built only in the demo, where they
+ * carry a "draft" note and noindex; in production they do not exist until the clinic confirms them.
+ */
+export function servicePages(locale: Locale, { includeDrafts = isDemo }: { includeDrafts?: boolean } = {}) {
+  return content[locale].services.filter(
+    (s) => s.page === "service" && (includeDrafts || s.status === "published"),
+  ) as Array<Service & { id: ServicePageId }>;
 }
 
 /** Strip [TBC…] tokens for places that need plain text (meta tags, JSON-LD). */

@@ -22,7 +22,7 @@ export function Reviews({
             <p className="text-sm font-semibold text-ink-muted">Google · {t.branch}</p>
             <p className="mt-2 flex items-end gap-3">
               <span className="text-5xl font-semibold tabular-nums">{rating}</span>
-              <span className="mb-1.5 flex" aria-label={`${rating} / 5`}>
+              <span className="mb-1.5 flex" role="img" aria-label={`${rating} / 5`}>
                 {[1, 2, 3, 4, 5].map((i) => (
                   <Star
                     key={i}

@@ -1,10 +1,9 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle, CheckCircle2, Loader2, Phone, Send } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch, type Resolver } from "react-hook-form";
 import { branches, botUrl, getBranch, isDemo } from "@/config/clinic";
 import type { Locale } from "@/i18n/locales";
 import { href } from "@/i18n/routes";
@@ -22,7 +21,7 @@ import {
   type Topic,
 } from "@/lib/lead/options";
 import { formatPhoneMask } from "@/lib/lead/phone";
-import { leadFieldsSchema, type LeadErrorCode, type LeadFields, type LeadFormInput, type LeadResponse } from "@/lib/lead/schema";
+import type { LeadErrorCode, LeadFields, LeadFormInput, LeadResponse } from "@/lib/lead/schema";
 
 export type LeadDefaults = { branch?: LeadBranch; topic?: Topic; forChild?: boolean };
 
@@ -34,6 +33,18 @@ type Status =
 
 const field =
   "block w-full rounded-xl border border-line bg-white px-4 text-ink placeholder:text-ink-muted/70 transition-colors hover:border-brand-300 focus:border-brand-500 focus:outline-none focus:ring-3 focus:ring-brand-100 aria-[invalid=true]:border-accent-600";
+
+/**
+ * zod + resolver are loaded on first validation, not with the page: keeps ~20 KB gz off the
+ * critical path. The same schema still validates on the server (/api/lead).
+ */
+const lazyResolver: Resolver<LeadFormInput, unknown, LeadFields> = async (values, context, options) => {
+  const [{ zodResolver }, { leadFieldsSchema }] = await Promise.all([
+    import("@hookform/resolvers/zod"),
+    import("@/lib/lead/schema"),
+  ]);
+  return zodResolver(leadFieldsSchema)(values, context, options);
+};
 
 export function LeadForm({
   idPrefix,
@@ -63,7 +74,7 @@ export function LeadForm({
     getValues,
     formState: { errors },
   } = useForm<LeadFormInput, unknown, LeadFields>({
-    resolver: zodResolver(leadFieldsSchema),
+    resolver: lazyResolver,
     mode: "onTouched",
     defaultValues: {
       name: "",

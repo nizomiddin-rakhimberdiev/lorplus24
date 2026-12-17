@@ -70,7 +70,7 @@ export async function Footer({ locale, pageKey }: { locale: Locale; pageKey: str
         <ul className="grid gap-8 sm:grid-cols-3">
           {branches.map((b) => (
             <li key={b.id}>
-              <Link href={branchHref(locale, b.id)} className="font-semibold text-white hover:underline">
+              <Link href={branchHref(locale, b.id)} className="inline-flex min-h-11 items-center font-semibold text-white hover:underline">
                 LOR PLUS · {b.short[locale]}
               </Link>
               <p className="mt-2 flex gap-2">
@@ -111,7 +111,7 @@ export async function Footer({ locale, pageKey }: { locale: Locale; pageKey: str
                 ] as const
               ).map(([k, label]) => (
                 <li key={k}>
-                  <Link href={href(locale, k)} className="inline-flex min-h-11 items-center hover:text-white">
+                  <Link href={href(locale, k)} className="inline-flex min-h-11 min-w-11 items-center hover:text-white">
                     {tn(label)}
                   </Link>
                 </li>

@@ -10,9 +10,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "next build && playwright test --project=desktop --project=mobile",
-    "test:responsive": "playwright test --project=responsive",
+    "test:responsive": "playwright test --project=responsive responsive",
     "check": "npm run lint && npm run typecheck && npm run test && next build",
-    "seo:check": "node scripts/seo-check.mjs"
+    "seo:check": "node scripts/seo-check.mjs",
+    "screenshots": "playwright test --project=responsive screenshots && node scripts/optimize-screenshots.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",

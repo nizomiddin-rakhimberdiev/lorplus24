@@ -110,7 +110,7 @@ export default async function BranchPage({ params }: PageProps<"/[locale]/klinik
                 <div>
                   <dt className="flex items-center gap-2 font-semibold"><Star aria-hidden className="size-4 fill-[#f5a524] text-[#f5a524]" /> Google</dt>
                   <dd className="mt-1">
-                    <a href={b.googleMapsUrl!} target="_blank" rel="noopener noreferrer" className="link">
+                    <a href={b.googleMapsUrl!} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">
                       {tc("rating", { rating: b.google.rating.toString().replace(".", locale === "ru" ? "," : "."), count: b.google.reviews })}
                     </a>
                   </dd>

@@ -32,10 +32,11 @@ export function LanguageSwitcher({ className, onDark = false }: { className?: st
           "inline-flex min-h-11 min-w-11 items-center justify-center rounded-r-full border border-l-0 px-3 text-sm font-semibold",
           onDark ? "border-white/30 text-white hover:bg-white/10" : "border-line text-ink hover:bg-brand-50",
         )}
-        aria-label={t("switchTo")}
         title={t("switchTo")}
       >
+        {/* visible code stays part of the accessible name (WCAG 2.5.3): "UZ Oʻzbekcha" */}
         {target.toUpperCase()}
+        <span className="sr-only"> {t("switchTo")}</span>
       </Link>
     </nav>
   );

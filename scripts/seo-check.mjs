@@ -3,6 +3,7 @@ const base = process.argv[2] ?? "http://localhost:3200";
 const xml = await (await fetch(`${base}/sitemap.xml`)).text();
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/^https?:\/\/[^/]+/, base) || base);
 const seen = new Map();
+const internal = new Set();
 let problems = 0;
 const bad = (u, msg) => { problems++; console.log(`✗ ${u.replace(base, "") || "/"}: ${msg}`); };
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -23,8 +24,15 @@ for (const u of urls) {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch { bad(u, "invalid JSON-LD"); }
   }
+  for (const m of html.matchAll(/<a[^>]+href="(\/[^"#?]*)"/g)) internal.add(m[1]);
   if (seen.has(title)) bad(u, `duplicate title with ${seen.get(title)}`);
   seen.set(title, u.replace(base, "") || "/");
 }
+// every internal link must resolve (catches links to unpublished drafts in production)
+for (const path of internal) {
+  const res = await fetch(base + path, { redirect: "manual" });
+  if (res.status !== 200) bad(path, `internal link → ${res.status}`);
+}
+console.log(`${internal.size} internal links checked`);
 console.log(`${urls.length} URLs checked, ${problems} problem(s)`);
 process.exit(problems ? 1 : 0);

@@ -38,6 +38,13 @@ const nextConfig: NextConfig = {
         destination: "https://lorplus.uz/uz",
         permanent: true,
       },
+      // www -> apex (the old site answers 200 on both hosts = duplicate content)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.lorplus.uz" }],
+        destination: "https://lorplus.uz/:path*",
+        permanent: true,
+      },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/index.php", destination: "/", permanent: true },
       // "/ru/..." -> "/..." is handled by next-intl (localePrefix: "as-needed")
@@ -45,5 +52,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: "./src/i18n/request.ts",
+  experimental: {
+    // ICU messages are compiled at build time, so the ICU parser is not shipped to the browser
+    messages: { path: "./src/messages", format: "json", locales: "infer", precompile: true },
+  },
+});
 export default withNextIntl(nextConfig);

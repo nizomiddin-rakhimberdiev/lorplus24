@@ -41,7 +41,7 @@ export async function BranchCard({
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <H className="text-xl font-semibold tracking-normal">
           {linkToPage ? (
-            <Link href={branchHref(locale, b.id)} className="hover:text-brand-600 hover:underline">
+            <Link href={branchHref(locale, b.id)} className="inline-flex min-h-11 items-center hover:text-brand-600 hover:underline">
               {b.name[locale]}
             </Link>
           ) : (

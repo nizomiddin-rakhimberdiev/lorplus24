@@ -39,7 +39,7 @@ export const branches: Branch[] = [
     name: { ru: "Юнусабадский филиал", uz: "Yunusobod filiali" },
     short: { ru: "Юнусабад", uz: "Yunusobod" },
     city: { ru: "Ташкент", uz: "Toshkent" },
-    street: { ru: "массив Минор (Ц-6), дом 84", uz: "Minor massivi (Ts-6), 84-uy" },
+    street: { ru: "массив Минор (Ц-6), дом 84", uz: "Minor mavzesi (Markaz-6), 84-uy" },
     landmark: {
       ru: "Метро «Минор», 9-этажный жилой дом рядом с ЖК «Казахстан», вход со стороны проспекта Амира Темура.",
       uz: "«Minor» metrosi, «Qozogʻiston» turar-joy majmuasi yonidagi 9 qavatli uy, kirish Amir Temur shoh koʻchasi tomonidan.",
